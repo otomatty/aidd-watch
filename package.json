@@ -1,0 +1,22 @@
+{
+  "name": "aidd-watch",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.4",
+  "scripts": {
+    "build": "node scripts/build-content.mjs",
+    "dev": "wrangler dev",
+    "deploy": "node scripts/build-content.mjs && wrangler deploy",
+    "typecheck": "node scripts/build-content.mjs && tsc --noEmit",
+    "check": "node scripts/build-content.mjs && bun scripts/check.ts"
+  },
+  "dependencies": {
+    "hono": "^5.0.0"
+  },
+  "devDependencies": {
+    "marked": "^18.4.1",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.172.1",
+    "yaml": "^2.9.1"
+  }
+}

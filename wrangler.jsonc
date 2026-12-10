@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "aidd-watch",
+  "main": "src/index.tsx",
+  "compatibility_date": "2026-10-06",
+  "minify": true,
+  // public/ 以下(CSS など)は Worker を通さず静的ファイルとして配信される
+  "assets": { "directory": "public" },
+  // ローカル開発用: 起動時と content/ の変更時にコンテンツを取り込み直す。
+  // Cloudflare の Git 連携(Workers Builds)はこの設定を読まないため、
+  // ダッシュボード側の Build command に `bun run build` を設定する(README 参照)。
+  "build": { "command": "node scripts/build-content.mjs", "watch_dir": "content" },
+  "observability": { "enabled": true }
+}

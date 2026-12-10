@@ -1,0 +1,91 @@
+# 数値・エビデンスのページと、トップページの「主要な数値」「利用率の推移」のデータ。
+
+# トップページの「主要な数値」。chart は ring(percent が必要)/ bars / curve
+kpis:
+  - label: コーディングエージェントの利用
+    value: "66"
+    unit: "%"
+    chart: ring
+    percent: 66
+    desc: "開発者の約3人に2人が利用。その73%は毎日使う"
+    source: "Stack Overflow Developer Survey 2026(2026-10-06)"
+    article: 2026-10-06-stack-overflow-survey-2026
+  - label: コーディング活動量の増加
+    value: "+180"
+    unit: "%"
+    chart: bars
+    desc: "3世代のAIツールの累積効果。一方、リリース数は+30%"
+    source: "NBER Working Paper 35275(2026-05)"
+    article: 2026-05-nber-writing-vs-shipping
+  - label: AIがこなせるタスク長の倍増ペース
+    value: "3.6"
+    unit: か月
+    chart: curve
+    desc: "成功率50%のタスク長。検証可能な課題で最大約27時間"
+    source: "METR Q4 2026 Capability Update(2026-11-20)"
+    article: 2026-11-20-metr-time-horizon-3-6-months
+  - label: 重要な判断でAI出力を信頼
+    value: "6.6"
+    unit: "%"
+    chart: ring
+    percent: 6.6
+    desc: "利用は広がるが信頼は条件付き。78.7%が出典表示を重視"
+    source: "Stack Overflow Developer Survey 2026(2026-10-06)"
+    article: 2026-10-06-stack-overflow-survey-2026
+
+adoption:
+  points:
+    - { year: "2023", value: 44 }
+    - { year: "2024", value: 62 }
+    - { year: "2025", value: 79 }
+    - { year: "2026", value: 83 }
+  source: "Stack Overflow Developer Survey 各年版。2026年は「AIツールを使っていない 17.2%」から算出した参考値"
+
+writingVsShipping:
+  title: "「書く量」は大きく伸び、「出荷」の伸びは小さい"
+  sub: "AIツール導入前と比べた増加率(GitHub 開発者10万人超)"
+  groups:
+    - name: コーディング活動量
+      tone: primary
+      rows:
+        - { label: 補完ツール, value: 40, display: "+40%" }
+        - { label: "+ 同期エージェント", value: 140, display: "+140%" }
+        - { label: "+ 非同期エージェント", value: 180, display: "+180%" }
+    - name: 出荷に近い指標
+      tone: warning
+      rows:
+        - { label: プロジェクト数, value: 50, display: "+50%" }
+        - { label: リリース数, value: 30, display: "+30%" }
+  source: "Demirer, Musolff, Yang「Writing Code vs. Shipping Code」NBER Working Paper 35275(2026-05)、MIT Sloan の解説記事(2026-09-02)"
+
+perception:
+  title: "「速くなった」という体感と、実測のずれ"
+  sub: "AIを使ったときのタスク完了時間の変化(熟練OSS開発者16人・246タスク)"
+  rows:
+    - { label: 事前の予想, value: 24, display: "24%短縮", faster: true }
+    - { label: 事後の体感, value: 20, display: "20%短縮", faster: true }
+    - { label: 実測, value: 19, display: "19%増加", faster: false }
+  source: "METR「Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity」(2025-07-10)"
+
+notes:
+  - { title: 書く速さと出荷は別の指標, desc: "コードが増えても、レビューやリリースの工程が追いつかない" }
+  - { title: 結果は条件で割れる, desc: "定型課題では55.8%速く、熟練者が既存の大規模OSSで使うと19%遅かった" }
+  - { title: 体感と実測はずれる, desc: "同じ実験で、体感は「20%速い」、実測は19%遅い" }
+  - { title: 古い結果は当時のツールのもの, desc: 調査時期と対象ツールを必ず確認する }
+
+kinds:
+  - { name: ランダム化比較, desc: 条件をそろえて効果を測る実験 }
+  - { name: 観測データ, desc: 実際の利用記録を分析 }
+  - { name: ベンチマーク, desc: AI単体の性能を測定 }
+  - { name: アンケート, desc: 回答者の自己申告を集計 }
+
+# 調査一覧の表。kind は上の kinds の name と同じ書き方にする
+studies:
+  - { metric: コーディング活動量, value: "最大+180%", how: "GitHub 開発者10万人超。補完、同期エージェント、非同期エージェントの3世代の累積", kind: 観測データ, source: NBER WP 35275, date: "2026-05", article: 2026-05-nber-writing-vs-shipping }
+  - { metric: リリース数, value: "+30%", how: "同じ調査。プロジェクト数は+50%。アプリのダウンロード数やレビュー数は増えていない", kind: 観測データ, source: MIT Sloan の解説, date: "2026-09-02", article: 2026-05-nber-writing-vs-shipping }
+  - { metric: タスク完了時間(熟練OSS開発者), value: 19%遅い, how: "16人・246タスク。事前の予想は24%短縮。METR は現在、当時のツールでの結果と位置づけている", kind: ランダム化比較, source: METR, date: "2025-07-10", article: 2025-07-10-metr-rct }
+  - { metric: タスク完了時間(GitHub Copilot), value: 55.8%速い, how: HTTPサーバーを実装する課題での比較, kind: ランダム化比較, source: Peng et al.(arXiv), date: "2023-02-13", article: 2023-02-13-copilot-rct }
+  - { metric: AIがこなせるタスク長, value: 3.6か月で倍増, how: "成功率50%でこなせるタスクの長さ。95%信頼区間は2.08〜4.94か月", kind: ベンチマーク, source: METR, date: "2026-11-20", article: 2026-11-20-metr-time-horizon-3-6-months }
+  - { metric: AI導入率, value: "90%", how: "技術者約5,000人への調査。前年から14%増", kind: アンケート, source: DORA 2025, date: "2025-09-23", article: 2025-09-23-dora-2025 }
+  - { metric: コーディングエージェントの利用, value: "66%", how: "利用者の73%が毎日使う。自動化したエージェントワークフローの利用は26.2%", kind: アンケート, source: Stack Overflow 2026, date: "2026-10-06", article: 2026-10-06-stack-overflow-survey-2026 }
+  - { metric: 重要な判断でAI出力を信頼, value: "6.6%", how: "検証しやすい場合は約半数が信頼。78.7%が出典表示を重視", kind: アンケート, source: Stack Overflow 2026, date: "2026-10-06", article: 2026-10-06-stack-overflow-survey-2026 }

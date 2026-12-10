@@ -1,0 +1,22 @@
+# サイト全体の設定。トップページの見出しや「今月の要点」はここで変える。
+name: AI駆動開発ウォッチ
+updated: "2026-12-10"
+headline: AI駆動開発の「いま」を、数値と出典で追う
+lead: モデル・プロダクト・開発手法の動きと、生産性への効果を一か所に。すべての項目に出典と確認状況を付けています。
+
+# 「今月の要点」に並べる記事(content/articles のファイル名から .md を除いたもの)
+highlightsLabel: "2026-12"
+highlights:
+  - 2026-11-30-cursor-grok-build
+  - 2026-11-20-metr-time-horizon-3-6-months
+  - 2026-11-09-claude-fable-5-2
+
+# 「開発手法の変遷」に並べる項目(古い順)
+methods:
+  - { date: "2023〜", title: プロンプトエンジニアリング, desc: 1回の指示をどう書くか, article: 2023-prompt-engineering }
+  - { date: "2025-02", title: バイブコーディング, desc: "対話だけで作り、コードは細かく読まない", article: 2025-02-02-vibe-coding }
+  - { date: "2025-06", title: コンテキストエンジニアリング, desc: モデルに何を見せるかを設計する, article: 2025-06-context-engineering }
+  - { date: "2025-07", title: 仕様駆動開発, desc: "仕様を先に書き、実装をAIに任せる", article: 2025-07-14-kiro-spec-driven-development }
+  - { date: "2026-02", title: ハーネスエンジニアリング, desc: エージェントが安定して働く環境と検証の仕組みを作る, article: 2026-02-11-harness-engineering }
+
+policy: "掲載方針: 数値は一次情報(論文・公式発表・調査レポート)を出典とし、確認日を記録します。一次情報で裏づけが取れていない項目は「要確認」と表示します。"

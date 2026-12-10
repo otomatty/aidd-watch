@@ -82,7 +82,7 @@ bun run typecheck  # 型チェック
 
 ## Cloudflare へのデプロイ(Git 連携)
 
-Cloudflare ダッシュボードでこのリポジトリを接続すると、push のたびにビルドとデプロイが走る。
+公開 URL は https://aidd-watch.saedgewell.workers.dev 。`main` への push でビルドとデプロイが走る。
 
 1. Workers & Pages → Create → Import a repository で、このリポジトリを選ぶ
 2. ビルド設定を次のようにする

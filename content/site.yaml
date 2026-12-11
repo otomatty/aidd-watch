@@ -1,12 +1,13 @@
 # サイト全体の設定。トップページの見出しや「今月の要点」はここで変える。
 name: AI駆動開発ウォッチ
-updated: "2026-12-10" # トップページの LAST UPDATED に表示する
+updated: "2026-12-11" # トップページの LAST UPDATED に表示する
 headline: AI駆動開発の「いま」を、数値と出典で追う
 lead: モデル・プロダクト・開発手法の動きと、生産性への効果を一か所に。すべての項目に出典と確認状況を付けています。
 
 # 「今月の要点」に並べる記事(content/articles のファイル名から .md を除いたもの)
 highlightsLabel: "2026-12"
 highlights:
+  - 2026-05-22-pstack
   - 2026-11-30-cursor-grok-build
   - 2026-11-20-metr-time-horizon-3-6-months
   - 2026-11-09-claude-fable-5-2
